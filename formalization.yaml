@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II — Graph Conjecture 137"
+  description: >-
+    A complete, self-contained Lean 4 formalization proving Written on the Wall II
+    Conjecture 137: for every simple connected finite graph G on at least 2 vertices,
+    path(G) >= 4 / p(G^c), where path(G) is the number of vertices in a largest induced
+    path of G and p(G^c) is the path covering number of the complement of G. The proof
+    formalizes Seinsche's theorem (1974) that a P_4-free graph on at least 2 vertices
+    cannot have both G and its complement connected.
+  authors:
+    - "Ibrahim Acikgoz"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ibrahim Acikgoz"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C38", "05C40"]
+
+sources:
+  - title: "Written on the Wall II, Conjectures of Graffiti.pc — Conjecture 137"
+    contributors:
+      - name: "Ermelinda DeLaVina"
+        role: "problem-proposer"
+    type: "web post"
+    location: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    relationship: "independently-proves"
+    note: "Proves Conjecture 137 from the Written on the Wall II register."
+  - title: "On a property of the class of n-colorable graphs"
+    authors:
+      - "D. Seinsche"
+    id: "doi:10.1016/0095-8956(74)90066-5"
+    type: "article"
+    location: "Journal of Combinatorial Theory, Series B, 16(2):191-193, 1974"
+    relationship: "background"
+    note: "Provides the structural P_4-free connectivity theorem formalized inside the proof."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/10818"
+    relationship: "adapts"
+    note: "Externalized Palomar submission of the statement and proof from Formal Conjectures PR #10818."
+
+status:
+  scope: >-
+    Proves the full statement of WrittenOnTheWallII.GraphConjecture137.conjecture137
+    from Formal Conjectures for all finite nontrivial connected simple graphs, including
+    a self-contained proof of Seinsche's theorem for P_4-free graphs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Antigravity"
+      tool_setup: "Lean 4, Mathlib, and agent-assisted proof authoring"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Formalized via Seinsche's P_4-free graph connectivity theorem."
+  spend_usd: "not tracked"
+  notes: "Human-directed, AI-assisted Lean 4 formalization verified by Lean's kernel and lake comparator."
+
+fidelity:
+  divergences: >-
+    None relative to the Formal Conjectures statement. As noted in the statement docstring,
+    the hypothesis [Nontrivial α] (n >= 2) is required because the one-vertex graph gives
+    path(G) = 1 < 4 = 4 / p(G^c).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Ibrahim Acikgoz"
+  notes: >-
+    Statement definitions (IsPathCover, pathCoverNumber, isInducedPath, path) match
+    FormalConjecturesForMathlib verbatim and are verified against Challenge.lean by
+    lake comparator with standard axioms only.
+
+alignment:
+  namespace: "WrittenOnTheWallII.GraphConjecture137"
+  statements:
+    - source: "Written on the Wall II, Conjecture 137"
+      lean: "WrittenOnTheWallII.GraphConjecture137.conjecture137"
+      module: "GraphConjecture137"
+      status: "proved"
+      note: "Exact match to FormalConjectures/WrittenOnTheWallII/GraphConjecture137.lean."
+
+acknowledgements: "Built with Lean 4, Mathlib, and the Formal Conjectures statement definitions."
