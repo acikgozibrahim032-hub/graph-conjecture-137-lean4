@@ -4,12 +4,7 @@
   "theorem_names": [
     "WrittenOnTheWallII.GraphConjecture137.conjecture137"
   ],
-  "definition_names": [
-    "SimpleGraph.IsPathCover",
-    "SimpleGraph.pathCoverNumber",
-    "SimpleGraph.isInducedPath",
-    "SimpleGraph.path"
-  ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Quot.sound",
