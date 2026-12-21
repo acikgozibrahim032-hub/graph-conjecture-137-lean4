@@ -18,8 +18,8 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
 public import Mathlib.Combinatorics.SimpleGraph.Paths
 public import Mathlib.Data.Finset.Max
-public import Mathlib.Data.Nat.Lattice
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Push
 public import Mathlib.Tactic.Tauto
@@ -255,7 +255,7 @@ theorem conjecture137 [Nontrivial α] (G : SimpleGraph α) (h : G.Connected) :
       S.card = n → 2 ≤ S.card → IsConnOn G S → ¬ IsConnOn Gᶜ S := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro S hP4 hcard h2 hconnG hconnGc
       by_cases h3 : 3 ≤ S.card
       · obtain ⟨v, hvS⟩ := Finset.card_pos.mp (by omega : 0 < S.card)

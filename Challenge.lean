@@ -18,8 +18,8 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
 public import Mathlib.Combinatorics.SimpleGraph.Paths
 public import Mathlib.Data.Finset.Max
-public import Mathlib.Data.Nat.Lattice
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Basic.Real.Basic
 
 /-!
 # Written on the Wall II — Conjecture 137 (Statement Surface)
